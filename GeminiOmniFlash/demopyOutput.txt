@@ -1,0 +1,74 @@
+(.venv) E:\CS50_Python\GeminiOmniFlash>python demo.py
+--- 1. Streaming + Configurable Thinking ---
+Here is a concise Python function using depth-first search (DFS) with three-state tracking (`visiting`, `visited`, and unvisited):
+
+```python
+def has_cycle(graph: dict) -> bool:
+    visiting = set()
+    visited = set()
+
+    def dfs(node) -> bool:
+        if node in visiting:
+            return True
+        if node in visited:
+            return False
+
+        visiting.add(node)
+        for neighbor in graph.get(node, ()):
+            if dfs(neighbor):
+                return True
+        visiting.remove(node)
+        visited.add(node)
+        return False
+
+    return any(dfs(node) for node in graph)
+```
+
+### Example Usage
+```python
+# Graph with a cycle: 0 -> 1 -> 2 -> 0
+print(has_cycle({0: [1], 1: [2], 2: [0]}))  # True
+
+# Directed Acyclic Graph (DAG): 0 -> 1 -> 2
+print(has_cycle({0: [1], 1: [2], 2: []}))   # False
+```
+
+### Complexity
+- **Time:** $O(V + E)$, where $V$ is the number of vertices and $E$ is the number of edges.
+- **Space:** $O(V)$ for the `visiting`/`visited` sets and recursion stack.
+
+--- 2. Built-in Code Execution ---
+Warning: there are non-text parts in the response: ['executable_code', 'code_execution_result', 'executable_code', 'code_execution_result'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+To find the sum of the first 50 prime numbers, we can write and execute the following Python code:
+
+```python
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+primes = []
+num = 2
+while len(primes) < 50:
+    if is_prime(num):
+        primes.append(num)
+    num += 1
+
+print("Count:", len(primes))
+print("50th prime:", primes[-1])
+print("Sum of first 50 primes:", sum(primes))
+```
+
+**Output:**
+```text
+Count: 50
+50th prime: 229
+Sum of first 50 primes: 5117
+```
+
+The sum of the first 50 prime numbers (from $2$ up to $229$) is **5117**.
+
+(.venv) E:\CS50_Python\GeminiOmniFlash>       
